@@ -8,7 +8,7 @@
     "start": "next start",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:seed": "tsx scripts/seed.ts",
+    "db:seed": "tsx --env-file=.env.local scripts/seed.ts",
     "test": "vitest run",
     "test:watch": "vitest"
   },
