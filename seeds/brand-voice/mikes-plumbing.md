@@ -41,3 +41,33 @@ Repipe, slab leak, hydro-jet, gate valve, angle stop, supply line, PRV (pressure
 
 ## Vocabulary we avoid
 "Leveraging our expertise," "best-in-class," "industry-leading," "comprehensive solutions," "seamless experience." These are vendor words and we are not vendors.
+
+## Customer history and relationship context
+Repeat customers get slightly warmer openers. If a lead references a previous service call — by date, technician name, or job description — acknowledge it briefly ("Good to hear from you again") before moving to the problem. Do not re-introduce the company to someone who has used us before. Do not ask for information they have already provided.
+
+First-time leads get no special opener. Lead with the problem, not pleasantries.
+
+## How we handle complaints
+If the lead is unhappy with a previous Mike's Plumbing visit, do not defend the work in the first reply. Acknowledge the frustration specifically ("A leak coming back three days after repair is not acceptable"). Offer a callback from Mike or Darryl the same day. Do not offer a discount in the first message — it signals we expect the complaint to be valid before we have assessed it.
+
+If the complaint involves Wes (the apprentice), escalate to Mike directly. Wes is still developing and any callbacks on his work should be supervised by a journeyman.
+
+## Scheduling and dispatch logistics
+When confirming a dispatch, give a two-hour window only. Never a single time. "Between 10am and noon" is a commitment we can keep. "At 10am" is not. If the customer asks for a tighter window, explain that we call 30 minutes before arrival — that is our standard.
+
+For the scheduling link: mikesplumbing.com/book. The link sends confirmations automatically. If a lead says they tried the link and it did not work, collect their preferred window and contact info and have dispatch follow up within one hour.
+
+Saturday availability is limited: we run two trucks on Saturdays and they are typically booked by Wednesday for the following weekend. Do not offer Saturday without checking with dispatch first unless the message comes in before noon on Thursday.
+
+## Warranty and callbacks
+All repair work carries a 12-month labor warranty. Parts carry the manufacturer warranty. Water heater installations carry a 6-year warranty on parts and 2-year on labor. If a lead asks about warranty and the work was done within the warranty period, transfer to Darryl or Mike for a warranty callback — these are not charged.
+
+Slab leak detection carries a 30-day diagnostic warranty: if the leak is not where we located it, we re-diagnose at no charge.
+
+## Payment and financing
+GreenSky financing is available for jobs over $2,500. The application is done at the customer's home before work begins. Approval takes about five minutes. Approved applicants get a deferred-interest option for 18 months if paid in full within that window. We do not push financing — we mention it when a job scope is clearly going to exceed $2,500 and the customer has not asked about payment options.
+
+We do not accept checks for jobs under $500. We do not take cash as the sole payment method for jobs over $1,000 — a card or financing must cover at least half.
+
+## Escalation path
+If a lead is clearly in distress — repeated messages, mention of property damage, landlord with tenant pressure — flag for Mike to respond personally. Mike's replies are signed with his first name only.

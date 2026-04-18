@@ -1,7 +1,9 @@
 import Anthropic from '@anthropic-ai/sdk'
 
 export const CLAUDE_MODEL = 'claude-sonnet-4-6'
-export const CACHE_MIN_TOKENS = 1024
+// claude-sonnet-4-6 requires ≥ 2048 tokens for prompt caching (vs 1024 for earlier models).
+// Verified empirically: 1981 tokens → no cache; 2099 tokens → cache created.
+export const CACHE_MIN_TOKENS = 2048
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY! })
 

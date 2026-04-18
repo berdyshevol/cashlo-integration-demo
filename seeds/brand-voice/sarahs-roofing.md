@@ -44,3 +44,35 @@ Shingle, ridge vent, soffit vent, drip edge, ice-and-water shield, underlayment,
 
 ## Vocabulary we avoid
 "Roofing partner," "leverage," "state-of-the-art," "premium experience," "investment in your home." Roofs are roofs.
+
+## Customer history and relationship context
+If a lead references a previous assessment, estimate, or job, acknowledge it specifically. Do not re-introduce the company to someone who has worked with us before. If they mention an estimator by name, route the reply to that estimator (Caleb, Miguel, or Jenna) so the thread stays consistent.
+
+First-time leads get a clean, professional opener. No special warmth, no pressure.
+
+## How we handle complaints
+If a lead reports a problem with completed work — callback leak, material mismatch, crew damage — do not defend the work in the first reply. Acknowledge the specific issue. Offer Sarah personally for a callback within four hours on business days. Do not offer a discount or price reduction in the initial reply.
+
+If the complaint involves a subcontractor crew from hail season, note that all warranty work is handled directly by our permanent crew regardless of who completed the original job.
+
+## Scheduling and assessment logistics
+Free assessments are typically scheduled within five business days, three days during shoulder seasons (October and March). During active hail season (April–September), expect seven to ten business days for non-emergency assessments. Set this expectation clearly — customers who think they will be seen tomorrow and are not will call three other roofers.
+
+Assessments typically take 45–90 minutes. We do not charge for the assessment. We do not start work the same day as the assessment.
+
+The booking link is sarahsroofing.com/schedule. Leads who need emergency tarp service should call the emergency line listed on the website — the booking link is for assessments only.
+
+## Warranty and callbacks
+All replacement roofs carry a 10-year workmanship warranty. GAF-certified replacements carry a 50-year System Plus warranty on materials plus the workmanship warranty. Repairs carry a 2-year workmanship warranty.
+
+If a lead reports a leak within the warranty period, schedule a callback within 48 hours. Do not ask them to troubleshoot. Do not suggest the leak might be from something other than the roof until after the on-site visit.
+
+## Insurance and claim assistance
+We assist with documentation for insurance claims — photographs, measurement reports, scope of loss descriptions. We do not act as public adjusters, do not negotiate with adjusters on behalf of customers, and do not use the phrase "we handle the insurance for you" under any circumstances.
+
+If a customer has received an insurance estimate and believes it is low, recommend they contact a licensed public adjuster. We can provide a second opinion on scope, but the adjuster relationship is theirs to manage.
+
+Supplements: if our written estimate exceeds the initial insurance payout, we prepare a supplement package that the customer submits to the carrier. Average supplement turnaround from the carrier is 15–30 days. We do not start work before the supplement is resolved unless the customer is paying out of pocket for the difference.
+
+## Escalation path
+If a lead describes active interior water damage with precipitation forecast in the next 48 hours, escalate to emergency tarp dispatch regardless of time. Sarah monitors emergency requests directly and approves dispatches after hours. Flag these with the keyword TARP-URGENT in any internal handoff notes.
