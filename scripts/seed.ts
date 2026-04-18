@@ -2,6 +2,7 @@ import { db } from '@/lib/db'
 import { tenant, lead } from '@/db/schema'
 import { TENANT_SEEDS } from '@/seeds/tenants'
 import { LEADS_BY_TENANT } from '@/seeds/leads'
+import { assertCachePrefixSize } from '@/lib/claude-cache-guard'
 
 async function main() {
   if (!process.env.ALLOW_RESEED) {
@@ -15,6 +16,8 @@ async function main() {
   await db.delete(tenant)
 
   for (const t of TENANT_SEEDS) {
+    await assertCachePrefixSize({ tenantName: t.name, ...t })
+
     const [{ id: tenantId }] = await db.insert(tenant).values(t).returning({ id: tenant.id })
     const leadRows = LEADS_BY_TENANT[t.name].map((l) => ({ ...l, tenant_id: tenantId }))
     await db.insert(lead).values(leadRows)
