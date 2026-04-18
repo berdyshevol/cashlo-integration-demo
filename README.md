@@ -6,7 +6,7 @@ A focused 4-screen Next.js prototype built as a proof-of-work for the Cashlo.ai 
 - **Real OAuth 2.0** to QuickBooks sandbox and Gmail (Testing mode). Tokens AES-256-GCM encrypted at rest.
 - **HMAC-verified webhooks** with `sha256(raw_body)` idempotency and multi-tenant routing.
 
-**Live demo:** <https://cashlo-integration-demo.vercel.app> *(replace after deploy)*
+**Live demo:** <https://cashlo-integration-demo.vercel.app>
 **Loom walkthrough:** *(replace after recording)*
 
 ## Stack
