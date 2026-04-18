@@ -5,13 +5,15 @@ export function WebhookLogRow({
     id: string
     provider: string
     event_type: string
-    received_at: Date | string
+    received_at: Date | string | null
     payload_json: unknown
   }
 }) {
   const receivedAt = event.received_at instanceof Date
     ? event.received_at
-    : new Date(event.received_at)
+    : event.received_at
+      ? new Date(event.received_at)
+      : new Date()
   const relative = relativeFromNow(receivedAt)
 
   return (

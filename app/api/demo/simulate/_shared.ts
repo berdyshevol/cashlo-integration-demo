@@ -8,7 +8,8 @@ export async function mapSimulateResponse(res: Response) {
   if (res.status === 404) {
     const text = await res.text()
     const isUnmapped = /not_mapped|missing_recipient|missing_realm_id|tenant not found/.test(text)
-    return { ok: false as const, reason: (isUnmapped ? 'tenant_unmapped' : 'unknown') as const, status: 409 }
+    const reason = (isUnmapped ? 'tenant_unmapped' : 'unknown') as 'tenant_unmapped' | 'unknown'
+    return { ok: false as const, reason, status: 409 }
   }
   if (!res.ok) {
     return { ok: false as const, reason: 'webhook_failed' as const, status: res.status }
