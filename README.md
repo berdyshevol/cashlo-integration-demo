@@ -11,11 +11,11 @@ A focused 4-screen Next.js prototype built as a proof-of-work for the Cashlo.ai 
 
 ## Stack
 
-Next.js 14 (App Router) · TypeScript · Tailwind + shadcn/ui · Supabase Postgres + Drizzle ORM + `postgres-js` · Anthropic SDK · Vitest · Vercel.
+Next.js 14 (App Router) · TypeScript · Tailwind · Supabase Postgres + Drizzle ORM + `postgres-js` · Anthropic SDK · Vitest · Vercel.
 
 ## What this proves (3 pillars)
 
-1. **Claude Sonnet 4.6 streaming** via NDJSON with `cache_control: { type: "ephemeral" }` on a per-tenant brand-voice system prefix (≥1024 tokens, validated at seed time by `lib/claude-cache-guard.ts` so a mis-configured tenant fails loud before demo). Token-usage stats rendered live in the UI from the real Anthropic response.
+1. **Claude Sonnet 4.6 streaming** via NDJSON with `cache_control: { type: "ephemeral" }` on a per-tenant brand-voice system prefix (≥2048 tokens, validated at seed time by `lib/claude-cache-guard.ts` so a mis-configured tenant fails loud before demo). Token-usage stats rendered live in the UI from the real Anthropic response. **Bring-your-own-key model:** each visitor pastes their own Anthropic key into the inbox header; it's stored in an HttpOnly, AES-256-GCM-encrypted session cookie (`lib/session-key.ts`) and read per-request — the shared demo never charges the owner's Anthropic account. New route `POST /api/anthropic-key` sets and `DELETE` clears the cookie.
 2. **Full OAuth 2.0** — state nonce + PKCE (Gmail) in one scoped HttpOnly cookie, post-exchange test-ping for both providers (QBO `companyinfo`, Gmail `tokeninfo`), `onConflictDoUpdate` upsert pattern on reconnect (preserves row `id` and `created_at`). Tokens encrypted with AES-256-GCM + fresh 12-byte IV per encrypt.
 3. **Webhook receivers** — raw-body HMAC verify BEFORE JSON parse, `timingSafeEqual` with length guard, tenant resolved server-side from `realm_id` / `metadata_json->>'email'`, atomic transaction wraps `webhook_event` + `lead` insert so provider retries never produce orphan state. Structured `webhook.received` + `webhook.side_effect` JSON logs for observability. Simulate endpoints sign with the real secret and POST to the real webhook endpoint — demo path is byte-identical to production post-network.
 
@@ -47,7 +47,7 @@ See [`docs/webhooks.md`](docs/webhooks.md) for signature + idempotency + side-ef
 
 ## How the pieces fit together
 
-Tenant identity is a single HttpOnly `tenant_id` cookie resolved once per request by `lib/tenant.ts`'s `getCurrentTenant()`. Three route-handler categories (`app/api/leads/*`, `app/api/oauth/*`, `app/api/webhooks/*`) plus `app/api/demo/simulate/*` which signs + POSTs to the real webhook endpoint. All token storage goes through `lib/crypto.ts` (AES-GCM) — no plaintext. All Anthropic calls flow through `lib/claude.ts` which composes the cached system prefix from `tenant.brand_voice_md`. Test coverage (10 Vitest assertions) lives on the two pure-function modules: `lib/risk-score.ts` and `lib/webhook-signatures.ts`.
+Tenant identity is a single HttpOnly `tenant_id` cookie resolved once per request by `lib/tenant.ts`'s `getCurrentTenant()`. Anthropic key identity is a **separate** HttpOnly cookie (`anthropic_key`) read by `lib/session-key.ts` — split so the owner's demo key never leaks and every visitor brings their own credit pool. Three route-handler categories (`app/api/leads/*`, `app/api/oauth/*`, `app/api/webhooks/*`) plus `app/api/demo/simulate/*` which signs + POSTs to the real webhook endpoint, and `app/api/anthropic-key` for the BYO-key flow. All token storage goes through `lib/crypto.ts` (AES-256-GCM + fresh 12-byte IV per encrypt) — no plaintext anywhere (oauth_token rows, anthropic_key cookie, refresh tokens all encrypted). All Anthropic calls flow through `lib/claude.ts`'s `getAnthropic(apiKey)` factory which composes the cached system prefix from `tenant.brand_voice_md`. Test coverage (10 Vitest assertions) lives on the two pure-function modules: `lib/risk-score.ts` and `lib/webhook-signatures.ts`.
 
 ## Not in scope (deliberate cuts)
 
